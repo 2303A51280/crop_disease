@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KisanSuraksha - Home</title>
+<style>
+  * {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+  }
+
+  body {
+    background: url("https://images.pexels.com/photos/265216/pexels-photo-265216.jpeg?cs=srgb&dl=pexels-pixabay-265216.jpg&fm=jpg") 
+                no-repeat center center/cover;
+  }
+
+  /* Navbar Styling */
+  nav {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(46,125,50,0.9); /* transparent green */
+    padding:15px 30px;
+    color:#fff;
+    font-size:20px;
+  }
+
+  nav div {
+    font-size:24px;
+    font-weight:bold;
+    letter-spacing:1px;
+  }
+
+  nav ul {
+    list-style:none;
+    display:flex;
+  }
+
+  nav ul li {
+    margin-left:25px;
+  }
+
+  nav ul li a {
+    color:#fff;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:bold;
+    transition:color 0.3s ease;
+  }
+
+  nav ul li a:hover {
+    color:#ffeb3b; /* yellow hover */
+  }
+
+  /* Page content */
+  .page-container {
+    max-width:850px;
+    margin:40px auto;
+    padding:25px;
+    background:rgba(255,255,255,0.9);
+    border-radius:10px;
+    box-shadow:0 4px 6px rgba(0,0,0,0.2);
+    font-family:"Times New Roman", serif;
+  }
+
+  .project-info h2 {
+    color:#2e7d32;
+    margin-bottom:10px;
+  }
+
+  .project-info p {
+    margin:10px 0;
+    line-height:1.6;
+    text-align:justify;
+  }
+</style>
+</head>
+<body>
+<script>
+  // Session Check
+  let userData = JSON.parse(localStorage.getItem("loggedIn"));
+  if(!userData){
+    alert("⚠️ Please login first!");
+    window.location.href="login.html";
+  }
+  function logoutUser(){
+    localStorage.removeItem("loggedIn");
+    alert("✅ Logged out successfully!");
+    window.location.href="login.html";
+  }
+</script>
+
+<!-- Navbar -->
+<nav>
+  <div>KisanSuraksha</div>
+  <ul>
+    <li><a href="home.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="farmer.html">Farmer Info</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="settings.html">Settings</a></li>
+    <li><a href="#" onclick="logoutUser()">Logout</a></li>
+  </ul>
+</nav>
+
+<!-- Content -->
+<div class="page-container">
+  <h1>Welcome, <span id="userName"></span> 🌱</h1>
+  <div class="project-info">
+    <h2>About KisanSuraksha</h2>
+    <p>
+      <b>KisanSuraksha</b> is a smart farming assistance system designed to empower farmers with 
+      timely information and eco-friendly solutions. By simply selecting their soil type, 
+      farmers receive real-time weather updates, early disease alerts, and crop care suggestions.
+    </p>
+    <p>
+      The project integrates <b>Machine Learning models</b> to predict weather patterns 
+      and detect potential crop diseases. Farmers also receive instant messages 
+      with preventive measures in their local language, helping them avoid losses and reduce 
+      dependency on harmful chemicals.
+    </p>
+    <p>
+      Our goal is to promote <i>sustainable agriculture</i> by making technology accessible 
+      to every farmer, ensuring better yields, healthier crops, and improved livelihoods.
+    </p>
+  </div>
+</div>
+
+<script>
+  document.getElementById("userName").innerText = userData.fname;
+</script>
+</body>
+</html>

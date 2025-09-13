@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KisanSuraksha - Login</title>
+<style>
+  * {margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+
+  body {
+    background: url('https://i.pinimg.com/originals/dd/f4/0b/ddf40b85196cbc1028a907616990ba92.jpg') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  /* Overlay to make the login card pop */
+  body::before {
+    content: '';
+    position: absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.4);
+    z-index: 0;
+  }
+
+  .form-card {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+    width: 350px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .form-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 35px rgba(0,0,0,0.3);
+  }
+
+  h1 {
+    margin-bottom: 25px;
+    color: #2e7d32;
+    font-size: 28px;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 12px 0;
+    border: 1px solid #2e7d32;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+
+  input:focus {
+    border-color: #1b5e20;
+    box-shadow: 0 0 5px rgba(27, 94, 32, 0.5);
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #2e7d32;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background: #1b5e20;
+    transform: scale(1.03);
+  }
+
+  .footer-text {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+  }
+
+  .footer-text a {
+    color: #2e7d32;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  .footer-text a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<div class="form-card">
+  <h1>Login</h1>
+  <form id="loginForm">
+    <input type="text" id="loginUserId" placeholder="Farmer ID" required>
+    <input type="password" id="loginPassword" placeholder="Password" required>
+    <button type="submit">Login</button>
+  </form>
+  <div class="footer-text">
+    Don't have an account? <a href="register.html">Register</a>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let uid = document.getElementById("loginUserId").value.trim();
+    let pass = document.getElementById("loginPassword").value.trim();
+
+    let users = JSON.parse(localStorage.getItem("kisanUsers")) || [];
+    
+    let userData = users.find(u => u.userId === uid && u.password === pass);
+
+    if(userData){
+      localStorage.setItem("loggedIn", JSON.stringify(userData));
+      alert("✅ Login successful!");
+      window.location.href = "home.html";
+    } else {
+      alert("❌ Invalid Farmer ID or Password!");
+    }
+  });
+});
+</script>
+</body>
+</html>

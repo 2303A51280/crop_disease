@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KisanSuraksha - Farmer Info</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+  
+  body {
+    background: url("https://images.pexels.com/photos/265216/pexels-photo-265216.jpeg?cs=srgb&dl=pexels-pixabay-265216.jpg&fm=jpg") no-repeat center center/cover;
+    min-height: 100vh;
+  }
+
+  nav {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#2e7d32;
+    padding:10px 20px;
+    color:#fff;
+  }
+
+  nav ul {
+    list-style:none;
+    display:flex;
+  }
+
+  nav ul li{margin-left:15px;}
+  nav ul li a{color:#fff;text-decoration:none;font-weight:bold;}
+  nav ul li a:hover{color:#c8e6c9;}
+
+  .page-container{
+    max-width:600px;
+    margin:30px auto;
+    padding:25px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius:10px;
+    box-shadow:0 4px 6px rgba(0,0,0,0.2);
+    font-family:"Times New Roman", serif;
+  }
+
+  input, select, button{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:16px;
+    background: rgba(255, 255, 255, 0.8);
+  }
+
+  input:disabled, select:disabled{
+    background: #e0e0e0;
+    cursor: not-allowed;
+  }
+
+  button{
+    background:#2e7d32;
+    color:#fff;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+  }
+
+  button:hover{
+    background:#1b5e20;
+  }
+
+  .success-msg{
+    color:#1b5e20;
+    font-weight:bold;
+    margin-top:10px;
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<script>
+  // Session Check
+  let userData = JSON.parse(localStorage.getItem("loggedIn"));
+  if(!userData){
+    alert("⚠️ Please login first!");
+    window.location.href="login.html";
+  }
+  function logoutUser(){
+    localStorage.removeItem("loggedIn");
+    alert("✅ Logged out successfully!");
+    window.location.href="login.html";
+  }
+</script>
+
+<nav>
+  <div>KisanSuraksha</div>
+  <ul>
+    <li><a href="home.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="farmer.html">Farmer Info</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="settings.html">Settings</a></li>
+    <li><a href="#" onclick="logoutUser()">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="page-container">
+  <h1>Farmer Information</h1>
+  <form id="farmerForm">
+    <select id="soil" required>
+      <option value="">-- Select Soil Type --</option>
+      <option value="loamy">Loamy</option>
+      <option value="sandy">Sandy</option>
+      <option value="clayey">Clayey</option>
+      <option value="silty">Silty</option>
+    </select>
+
+    <select id="cropSelect">
+      <option value="">-- Select Crop --</option>
+      <option value="Wheat">Wheat</option>
+      <option value="Rice">Rice</option>
+      <option value="Maize">Maize</option>
+      <option value="Soybean">Soybean</option>
+    </select>
+    <input type="text" id="cropText" placeholder="Or type crop name">
+
+    <button type="submit">Submit</button>
+  </form>
+  <div id="farmerMessage" class="success-msg"></div>
+</div>
+
+<script>
+  const cropSelect = document.getElementById("cropSelect");
+  const cropText = document.getElementById("cropText");
+
+  // Disable text if select chosen
+  cropSelect.addEventListener("change", () => {
+    cropText.disabled = !!cropSelect.value;
+  });
+
+  // Disable select if text typed
+  cropText.addEventListener("input", () => {
+    cropSelect.disabled = cropText.value.trim() !== "";
+  });
+
+  document.getElementById("farmerForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    let soil = document.getElementById("soil").value;
+    let crop = cropSelect.value || cropText.value.trim();
+    if(!soil || !crop){
+      alert("⚠️ Please fill all fields!");
+      return;
+    }
+    localStorage.setItem("farmerInfo", JSON.stringify({soil, crop}));
+    document.getElementById("farmerMessage").innerText="✅ Farmer info saved successfully!";
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KisanSuraksha - About Us</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+  
+  body{
+    background: url("https://images.pexels.com/photos/296230/pexels-photo-296230.jpeg") no-repeat center center/cover;
+    min-height:100vh;
+  }
+
+  /* dark overlay for readability */
+  body::before {
+    content:"";
+    position:absolute;
+    top:0;left:0;
+    width:100%;height:100%;
+    background:rgba(0,0,0,0.4);
+    z-index:-1;
+  }
+
+  nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#2e7d32;
+    padding:10px 20px;
+    color:#fff;
+  }
+  nav ul{list-style:none;display:flex;}
+  nav ul li{margin-left:15px;}
+  nav ul li a{color:#fff;text-decoration:none;font-weight:bold;}
+  nav ul li a:hover{color:#c8e6c9;}
+
+  .page-container{
+    max-width:800px;
+    margin:40px auto;
+    padding:25px;
+    background:rgba(255,255,255,0.95);
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+  }
+
+  h1,h2{color:#2e7d32;margin-top:15px;}
+  p, li{line-height:1.6;font-size:16px;}
+  ul{margin-left:20px;margin-top:10px;}
+</style>
+</head>
+<body>
+<script>
+  let userData = JSON.parse(localStorage.getItem("loggedIn"));
+  if(!userData){ alert("⚠️ Please login first!"); window.location.href="login.html";}
+  function logoutUser(){ localStorage.removeItem("loggedIn"); alert("✅ Logged out!"); window.location.href="login.html";}
+</script>
+
+<nav>
+  <div>KisanSuraksha</div>
+  <ul>
+    <li><a href="home.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="farmer.html">Farmer Info</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="settings.html">Settings</a></li>
+    <li><a href="#" onclick="logoutUser()">Logout</a></li>
+  </ul>
+</nav>
+
+<div class="page-container">
+  <h1>About KisanSuraksha</h1>
+  <p>
+    <b>KisanSuraksha</b> is an intelligent farming assistant created to empower farmers with 
+    reliable, timely, and easy-to-understand agricultural information. 
+    Our platform helps farmers reduce risks, increase productivity, 
+    and adopt sustainable practices by combining modern technology with simple user experience.
+  </p>
+  <p>Key features include:</p>
+  <ul>
+    <li>🌦 Real-time weather updates tailored to the farmer’s region.</li>
+    <li>🌱 Soil-specific guidance and crop recommendations.</li>
+    <li>🩺 Early detection of crop disease risks with preventive alerts.</li>
+    <li>🗣 Multi-language support for better accessibility.</li>
+    <li>📩 Simple and farmer-friendly alert messages.</li>
+  </ul>
+
+  <h2>Terms & Conditions</h2>
+  <ul>
+    <li>The information provided is for guidance and awareness purposes only. Final farming decisions rest with the farmer.</li>
+    <li>Weather and disease predictions are based on data and machine learning models, which may not always be 100% accurate.</li>
+    <li>The app should not replace expert agricultural consultation but should be used as a supportive tool.</li>
+    <li>Farmers are responsible for ensuring correct input of soil and crop details for accurate suggestions.</li>
+    <li>Any misuse of the app, including sharing false information, is strictly prohibited.</li>
+    <li>KisanSuraksha is not liable for crop losses or financial impacts caused by unforeseen natural conditions.</li>
+  </ul>
+
+  <h2>Privacy Policy</h2>
+  <ul>
+    <li>Personal details such as name and soil type are stored securely and used only for providing recommendations.</li>
+    <li>Data is stored locally in the farmer’s device/browser and is not shared with third-party services.</li>
+    <li>No sensitive financial or biometric data is collected.</li>
+    <li>Farmers can delete their data anytime by logging out or clearing app storage.</li>
+    <li>The app complies with basic data protection principles to maintain farmer trust and transparency.</li>
+  </ul>
+</div>
+</body>
+</html>
